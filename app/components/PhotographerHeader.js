@@ -28,7 +28,6 @@ export default function PhotographerHeader({ photographer }) {
         </div>
 
         <div className="flex justify-center">
-          {/* Bouton avec focus conforme à la charte Fisheye */}
           <button 
             onClick={() => setIsModalOpen(true)}
             className="bg-[#901C1C] text-white px-6 py-4 rounded-md font-bold text-[18px] hover:bg-[#DB8876] hover:text-black transition-colors focus:ring-4 focus:ring-black outline-none"
@@ -42,7 +41,7 @@ export default function PhotographerHeader({ photographer }) {
           <div className="h-[200px] w-[200px] overflow-hidden rounded-full shadow-lg">
             <Image 
               src={`/Sample_Photos/Photographers_ID_Photos/${photographer.portrait}`} 
-              alt="" // Alt vide car le nom est déjà dans le H1 pour l'accessibilité
+              alt={photographer.name} // MISE À JOUR : Alt contient maintenant le nom
               width={200} 
               height={200} 
               className="object-cover h-full w-full" 

@@ -11,7 +11,6 @@ export default function HomeClientWrapper({ photographers }) {
     const handleTabTrap = (e) => {
       if (e.key !== 'Tab') return;
 
-      // On filtre les éléments pour ne garder que ceux qui sont réellement focusables au clavier
       const focusableElements = Array.from(
         homeRef.current.querySelectorAll('a, button, [tabindex="0"]')
       ).filter(el => el.tabIndex !== -1);
@@ -41,10 +40,6 @@ export default function HomeClientWrapper({ photographers }) {
       <div className="w-full max-w-[1440px] px-[100px]">
         
         <header className="flex justify-between items-center py-10" role="banner">
-          {/* MISE À JOUR LOGO : 
-              - tabIndex="-1" pour ignorer la sélection clavier.
-              - Suppression du focus:ring car le logo n'est plus tabuable.
-          */}
           <Link 
             href="/" 
             aria-label="Fisheye Home page"
@@ -56,7 +51,7 @@ export default function HomeClientWrapper({ photographers }) {
           <h1 className="text-[36px] text-[#901C1C] font-normal">Nos photographes</h1>
         </header>
 
-        <main className="pb-20">
+        <main id="main-content" className="pb-20" tabIndex="-1">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[95px] gap-y-[50px]">
             {photographers.map((p) => (
               <article key={p.id} className="flex flex-col items-center w-[350px]" aria-label={`Profil de ${p.name}`}>
@@ -67,7 +62,7 @@ export default function HomeClientWrapper({ photographers }) {
                   <div className="h-[200px] w-[200px] overflow-hidden rounded-full shadow-md mb-4 group-hover:shadow-xl">
                     <Image
                       src={`/Sample_Photos/Photographers_ID_Photos/${p.portrait}`}
-                      alt="" 
+                      alt={p.name} // MISE À JOUR : Alt contient maintenant le nom
                       width={200}
                       height={200}
                       className="h-full w-full object-cover group-hover:scale-110 transition-transform"
@@ -78,7 +73,7 @@ export default function HomeClientWrapper({ photographers }) {
                   </h2>
                 </Link>
                 
-                <div className="text-center">
+                <div className="text-center font-dm-sans">
                   <p className="text-[13px] text-[#901C1C] font-bold">{p.city}, {p.country}</p>
                   <p className="text-[10px] mt-1 italic">{p.tagline}</p>
                   <p className="text-[9px] text-[#757575] mt-1">{p.price}€/jour</p>

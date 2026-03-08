@@ -9,37 +9,35 @@ import MediaGallery from './MediaGallery';
 export default function PhotographerClientWrapper({ photographer }) {
   const wrapperRef = useRef(null);
 
-useEffect(() => {
-  const handleTabTrap = (e) => {
-    if (e.key !== 'Tab') return;
-    if (!wrapperRef.current) return;
+  useEffect(() => {
+    const handleTabTrap = (e) => {
+      if (e.key !== 'Tab') return;
+      if (!wrapperRef.current) return;
 
-    // Ajout d'une vérification pour éviter les sélections inutiles
-    const focusableElements = Array.from(wrapperRef.current.querySelectorAll(
-      'a, button, select, input, textarea, [tabindex="0"]'
-    ));
-    
-    if (focusableElements.length === 0) return;
+      const focusableElements = Array.from(wrapperRef.current.querySelectorAll(
+        'a, button, select, input, textarea, [tabindex="0"]'
+      )).filter(el => el.tabIndex !== -1);
+      
+      if (focusableElements.length === 0) return;
 
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
 
-    if (e.shiftKey && document.activeElement === firstElement) {
-      e.preventDefault();
-      lastElement.focus();
-    } else if (!e.shiftKey && document.activeElement === lastElement) {
-      e.preventDefault();
-      firstElement.focus();
-    }
-  };
+      if (e.shiftKey && document.activeElement === firstElement) {
+        e.preventDefault();
+        lastElement.focus();
+      } else if (!e.shiftKey && document.activeElement === lastElement) {
+        e.preventDefault();
+        firstElement.focus();
+      }
+    };
 
-  window.addEventListener('keydown', handleTabTrap);
-  return () => window.removeEventListener('keydown', handleTabTrap);
-  // Maintenez les dépendances vides pour ne pas ré-enregistrer le listener au like
-}, []);
+    window.addEventListener('keydown', handleTabTrap);
+    return () => window.removeEventListener('keydown', handleTabTrap);
+  }, []);
 
   return (
-    <div ref={wrapperRef} className="min-h-screen bg-white flex justify-center">
+    <div ref={wrapperRef} className="min-h-screen bg-white flex justify-center font-dm-sans">
       <div className="w-full max-w-[1440px] px-[100px]">
         <header className="py-10">
           <Link 
@@ -51,10 +49,11 @@ useEffect(() => {
           </Link>
         </header>
 
-        <main>
+        <main id="main-content" tabIndex="-1" className="outline-none">
           <PhotographerHeader photographer={photographer} />
+          {/* MISE À JOUR : On passe l'objet 'photographer' entier pour MediaGallery */}
           <MediaGallery 
-            initialMedias={photographer.medias} 
+            photographer={photographer} 
             photographerPrice={photographer.price} 
             photographerId={photographer.id} 
           />

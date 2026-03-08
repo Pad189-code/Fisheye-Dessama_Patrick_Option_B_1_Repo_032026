@@ -15,15 +15,15 @@ export default function PhotographerCard({ photographer }) {
         */
         className="group flex flex-col items-center focus:outline-none focus:ring-4 focus:ring-[#901C1C] rounded-lg p-6 transition-all"
       >
-        <div className="h-[200px] w-[200px] overflow-hidden rounded-full shadow-md mb-6">
-          <Image
-            src={`/Sample_Photos/Photographers_ID_Photos/${p.portrait}`}
-            alt="" 
-            width={200}
-            height={200}
-            className="h-full w-full object-cover group-hover:scale-110 transition-transform"
-          />
-        </div>
+        <div className="h-[200px] w-[200px] overflow-hidden rounded-full shadow-lg mb-4">
+        <Image
+        src={`/Sample_Photos/Photographers_ID_Photos/${p.portrait}`}
+        alt={`Portrait de ${p.name}`} 
+        width={200}
+        height={200}
+        className="h-full w-full object-cover group-hover:scale-110 transition-transform"
+        />
+</div>
 
         <div className="text-center">
           <h2 className="text-[36px] text-[#D3573C] font-normal leading-none mb-4">

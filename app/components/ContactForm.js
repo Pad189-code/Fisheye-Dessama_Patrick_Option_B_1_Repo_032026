@@ -4,25 +4,27 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function ContactForm({ photographerName, onClose }) {
   const modalRef = useRef(null);
-  const [isSent, setIsSent] = useState(false); // État pour le message de succès
+  const [isSent, setIsSent] = useState(false);
 
   useEffect(() => {
+    // Bloquer le scroll du body
     document.body.style.overflow = 'hidden';
     const root = modalRef.current;
     if (!root) return;
 
+    // Sélection des éléments focusables
     const focusableElements = root.querySelectorAll('button, input, textarea');
     const firstElement = focusableElements[0];
     const lastElement = focusableElements[focusableElements.length - 1];
 
     const handleTabTrap = (e) => {
       if (e.key !== 'Tab') return;
-      if (e.shiftKey) {
+      if (e.shiftKey) { // Shift + Tab
         if (document.activeElement === firstElement) {
           e.preventDefault();
           lastElement.focus();
         }
-      } else {
+      } else { // Tab
         if (document.activeElement === lastElement) {
           e.preventDefault();
           firstElement.focus();
@@ -31,8 +33,11 @@ export default function ContactForm({ photographerName, onClose }) {
     };
 
     const handleEsc = (e) => { if (e.key === 'Escape') onClose(); };
+
     window.addEventListener('keydown', handleTabTrap);
     window.addEventListener('keydown', handleEsc);
+    
+    // Focus initial sur le premier champ
     firstElement?.focus();
 
     return () => {
@@ -46,7 +51,7 @@ export default function ContactForm({ photographerName, onClose }) {
     e.preventDefault();
     const formData = new FormData(e.target);
     
-    // Affichage des données dans la console (Critère du projet)
+    // Logs demandés par le projet
     console.log("--- Formulaire de Contact ---");
     console.log("Prénom :", formData.get('firstname'));
     console.log("Nom :", formData.get('lastname'));
@@ -54,28 +59,27 @@ export default function ContactForm({ photographerName, onClose }) {
     console.log("Message :", formData.get('message'));
     console.log("-----------------------------");
 
-    // Affichage du message de succès
     setIsSent(true);
 
-    // Fermeture automatique après 2 secondes
+    // Fermeture automatique
     setTimeout(() => {
       onClose();
-    }, 2000);
+    }, 2500);
   };
 
   return (
     <div 
-      className="fixed inset-0 z-[200] bg-white/60 backdrop-blur-sm flex justify-center items-start overflow-hidden" 
+      className="fixed inset-0 z-[200] bg-white/60 backdrop-blur-sm flex justify-center items-start overflow-hidden font-dm-sans" 
       role="dialog" 
       aria-modal="true"
       aria-labelledby="contact-title"
     >
       <div 
         ref={modalRef}
-        className="relative bg-[#DB8876] w-[669px] h-fit max-h-[95vh] mt-[69px] p-[35px] shadow-2xl rounded-md overflow-hidden transition-all"
+        className="relative bg-[#DB8876] w-full max-w-[669px] h-fit max-h-[95vh] mt-[69px] p-[35px] shadow-2xl rounded-md overflow-y-auto transition-all"
       >
         <header className="flex justify-between items-start mb-5">
-          <h2 id="contact-title" className="text-[64px] font-normal text-black leading-[1.1]">
+          <h2 id="contact-title" className="text-[40px] md:text-[64px] font-normal text-black leading-[1.1]">
             Contactez-moi <br /> {photographerName}
           </h2>
           <button 
@@ -84,11 +88,10 @@ export default function ContactForm({ photographerName, onClose }) {
             className="text-white text-[50px] font-bold leading-none hover:text-black focus:ring-4 focus:ring-[#901C1C] outline-none rounded-md transition-all"
             aria-label="Fermer le formulaire"
           >
-            &times;
+            <span aria-hidden="true">&times;</span>
           </button>
         </header>
 
-        {/* CONDITION : Formulaire OU Message de succès */}
         {!isSent ? (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
@@ -131,8 +134,11 @@ export default function ContactForm({ photographerName, onClose }) {
             </button>
           </form>
         ) : (
-          /* MESSAGE DE SUCCÈS */
-          <div className="flex flex-col items-center justify-center py-20 animate-in fade-in zoom-in duration-300">
+          <div 
+            className="flex flex-col items-center justify-center py-20 animate-in fade-in zoom-in duration-300"
+            role="status"
+            aria-live="polite"
+          >
             <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mb-6">
               <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />

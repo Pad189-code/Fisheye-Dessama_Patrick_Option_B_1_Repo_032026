@@ -1,19 +1,17 @@
 'use server';
 
-import { prisma } from './prisma-db';
+import { updateMediaLikes } from './prisma-db';
+import { revalidatePath } from 'next/cache';
 
 export async function handleLikeAction(mediaId) {
-  if (!mediaId) return { success: false };
-
   try {
-    await prisma.media.update({
-      where: { id: parseInt(mediaId) },
-      data: { likes: { increment: 1 } }
-    });
-    // On ne retourne que le succès sans forcer le serveur à recharger la page
+    await updateMediaLikes(mediaId);
+    
+    // Optionnel : Force Next.js à rafraîchir les données en cache si nécessaire
+    // revalidatePath('/photographer/[id]'); 
+    
     return { success: true };
   } catch (error) {
-    console.error("Erreur action likes:", error);
-    return { success: false };
+    return { success: false, error: error.message };
   }
 }
