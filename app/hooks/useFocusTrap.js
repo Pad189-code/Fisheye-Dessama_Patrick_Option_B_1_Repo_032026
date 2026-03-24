@@ -76,28 +76,28 @@ export default function ContactForm({ photographerName, onClose }) {
             <label htmlFor="firstname" className="text-[32px] text-[#312E2E]">Prénom</label>
             <input 
               type="text" id="firstname" name="firstname" required 
-              className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus:ring-4 focus:ring-[#901C1C] outline-none"
+              className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus-visible:ring-4 focus-visible:ring-[#901C1C] outline-none"
             />
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="lastname" className="text-[32px] text-[#312E2E]">Nom</label>
             <input 
               type="text" id="lastname" name="lastname" required 
-              className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus:ring-4 focus:ring-[#901C1C] outline-none"
+              className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus-visible:ring-4 focus-visible:ring-[#901C1C] outline-none"
             />
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="email" className="text-[32px] text-[#312E2E]">Email</label>
             <input 
               type="email" id="email" name="email" required 
-              className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus:ring-4 focus:ring-[#901C1C] outline-none"
+              className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus-visible:ring-4 focus-visible:ring-[#901C1C] outline-none"
             />
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="message" className="text-[32px] text-[#312E2E]">Votre message</label>
             <textarea 
               id="message" name="message" required 
-              className="w-full h-[150px] rounded-md border-none text-[24px] p-4 bg-white resize-none focus:ring-4 focus:ring-[#901C1C] outline-none"
+              className="w-full h-[150px] rounded-md border-none text-[24px] p-4 bg-white resize-none focus-visible:ring-4 focus-visible:ring-[#901C1C] outline-none"
             ></textarea>
           </div>
           <button 

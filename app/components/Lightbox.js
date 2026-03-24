@@ -5,15 +5,22 @@ import Image from 'next/image';
 
 export default function Lightbox({ medias, startIndex, onClose }) {
   const [currentIndex, setCurrentIndex] = useState(startIndex);
+  
+  const lightboxRef = useRef(null);
   const nextButtonRef = useRef(null);
   const prevButtonRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const videoRef = useRef(null);
+  const lastFocusedElement = useRef(null);
 
-  if (!medias || medias.length === 0) return null;
+  if (!medias || medias.length === 0) {
+    console.warn("Lightbox: Aucune donnée média reçue.");
+    return null;
+  }
 
   const currentMedia = medias[currentIndex];
-  const fileName = currentMedia?.image !== 'no' ? currentMedia?.image : currentMedia?.video;
-  const mediaPath = `/${fileName}`;
+  const isVideo = !!(currentMedia?.video && currentMedia.video !== 'no');
+  const mediaPath = isVideo ? `/${currentMedia.video}` : `/${currentMedia.image}`;
 
   const handleNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % medias.length);
@@ -24,78 +31,141 @@ export default function Lightbox({ medias, startIndex, onClose }) {
   }, [medias.length]);
 
   useEffect(() => {
+    // Sauvegarde l'élément actif pour le restaurer à la fermeture
+    lastFocusedElement.current = document.activeElement;
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') handleNext();
       if (e.key === 'ArrowLeft') handlePrev();
       
       if (e.key === 'Tab') {
-        const focusable = [prevButtonRef.current, nextButtonRef.current, closeButtonRef.current].filter(Boolean);
-        const index = focusable.indexOf(document.activeElement);
-        if (e.shiftKey && index === 0) { e.preventDefault(); focusable[focusable.length - 1].focus(); }
-        else if (!e.shiftKey && index === focusable.length - 1) { e.preventDefault(); focusable[0].focus(); }
+        // Liste ordonnée des éléments focusables dans la Lightbox
+        const focusableElements = [
+          prevButtonRef.current,
+          videoRef.current, // null si c'est une image
+          nextButtonRef.current,
+          closeButtonRef.current
+        ].filter(el => el !== null);
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) { // Tab + Shift
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else { // Tab seul
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
-    nextButtonRef.current?.focus();
+    
+    // WCAG : On donne le focus initial au bouton de fermeture
+    closeButtonRef.current?.focus();
+    
+    // Empêche le scroll du site en arrière-plan
     document.body.style.overflow = 'hidden';
+
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'auto';
+      // Restauration du focus sur l'élément qui a ouvert la lightbox
+      if (lastFocusedElement.current) {
+        lastFocusedElement.current.focus();
+      }
     };
   }, [onClose, handleNext, handlePrev]);
 
   return (
-    <div className="fixed inset-0 z-[300] bg-white flex items-center justify-center font-dm-sans" role="dialog" aria-modal="true">
-      {/* Bouton Fermer désolidarisé pour l'alignement */}
-      <button
-        ref={closeButtonRef}
-        onClick={onClose}
-        className="absolute top-10 right-10 text-[#901C1C] text-7xl font-light focus:ring-4 focus:ring-black outline-none rounded-md hover:scale-110 transition-transform z-50"
-        aria-label="Fermer la vue"
-      >
-        ×
-      </button>
-
-      <div className="relative w-full max-w-[1440px] h-full flex items-center justify-between px-4 md:px-10">
+    <div 
+      ref={lightboxRef}
+      className="fixed inset-0 z-[9999] bg-white flex items-center justify-center font-sans" 
+      role="dialog" 
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+    >
+      <div className="relative w-full max-w-7xl h-screen flex items-center justify-between px-4 md:px-12">
+        
+        {/* Précédent */}
         <button
           ref={prevButtonRef}
+          type="button"
           onClick={handlePrev}
-          className="flex items-center justify-center w-20 h-20 text-[#901C1C] text-7xl font-bold focus:outline-none focus:ring-4 focus:ring-black rounded-md hover:scale-110 transition-transform"
-          aria-label="Média précédent"
+          className="text-[#901C1C] text-7xl font-bold hover:scale-110 transition-transform p-4 focus-visible:ring-4 focus-visible:ring-black outline-none rounded-lg"
+          aria-label="Image précédente"
         >
-          ‹
+          <span aria-hidden="true">‹</span>
         </button>
 
-        <div className="flex-1 flex flex-col items-center justify-center h-[85vh] px-4">
-          <div className="relative w-full h-full flex flex-col items-start">
-            <div className="relative w-full h-[90%]">
-            {currentMedia?.image && currentMedia.image !== 'no' ? (
-              <Image src={mediaPath} alt={currentMedia.title} fill className="object-contain" priority unoptimized />
-            ) : (
-              <video 
-                src={`/${currentMedia?.video}`} 
-                controls 
-                autoPlay 
-                className="w-full h-full object-contain outline-none"
-                aria-label={currentMedia?.title}
+        {/* Contenu */}
+        <div className="flex-1 flex flex-col items-center justify-center h-[90vh]">
+          <div className="relative w-full h-full flex flex-col">
+            
+            <div className="relative w-full flex-1 bg-[#FAFAFA] rounded-lg overflow-hidden flex items-center justify-center shadow-inner">
+              
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={onClose}
+                className="absolute top-4 right-4 text-[#901C1C] text-5xl z-[100] hover:rotate-90 transition-transform duration-200 focus-visible:ring-4 focus-visible:ring-black outline-none rounded-lg"
+                aria-label="Fermer la vue rapprochée"
               >
-                Votre navigateur ne prend pas en charge la lecture de cette vidéo : {currentMedia?.title}
-              </video>
-            )}
+                <span aria-hidden="true">×</span>
+              </button>
+
+              {!isVideo ? (
+                <div className="relative w-full h-full">
+                  <Image 
+                    src={mediaPath} 
+                    alt={currentMedia.title || ""} 
+                    fill
+                    className="object-contain p-2"
+                    priority 
+                    unoptimized 
+                  />
+                </div>
+              ) : (
+                <video 
+                  ref={videoRef}
+                  src={mediaPath} 
+                  controls 
+                  autoPlay 
+                  className="max-w-full max-h-full outline-none focus-visible:ring-4 focus-visible:ring-black"
+                  aria-label={currentMedia.title}
+                >
+                  Votre navigateur ne supporte pas la vidéo.
+                </video>
+              )}
             </div>
-            <h2 className="text-[#901C1C] text-[24px] mt-4 font-normal truncate w-full">{currentMedia?.title}</h2>
+
+            <h2 
+              id="lightbox-title" 
+              className="text-[#901C1C] text-2xl mt-4 font-medium w-full"
+              aria-live="polite"
+            >
+              {currentMedia?.title}
+            </h2>
           </div>
         </div>
 
+        {/* Suivant */}
         <button
           ref={nextButtonRef}
+          type="button"
           onClick={handleNext}
-          className="flex items-center justify-center w-20 h-20 text-[#901C1C] text-7xl font-bold focus:outline-none focus:ring-4 focus:ring-black rounded-md hover:scale-110 transition-transform"
-          aria-label="Média suivant"
+          className="text-[#901C1C] text-7xl font-bold hover:scale-110 transition-transform p-4 focus-visible:ring-4 focus-visible:ring-black outline-none rounded-lg"
+          aria-label="Image suivante"
         >
-          ›
+          <span aria-hidden="true">›</span>
         </button>
+
       </div>
     </div>
   );

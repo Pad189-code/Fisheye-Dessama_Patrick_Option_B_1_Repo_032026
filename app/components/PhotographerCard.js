@@ -13,7 +13,7 @@ export default function PhotographerCard({ photographer }) {
            2. Le cadre (ring) s'éloigne donc naturellement de l'image ET du texte.
            3. 'flex flex-col' force le lien à respecter ces espaces.
         */
-        className="group flex flex-col items-center focus:outline-none focus:ring-4 focus:ring-[#901C1C] rounded-lg p-6 transition-all"
+        className="group flex flex-col items-center focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#901C1C] rounded-lg p-6 transition-all"
       >
         <div className="h-[200px] w-[200px] overflow-hidden rounded-full shadow-lg mb-4">
         <Image

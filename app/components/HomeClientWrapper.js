@@ -57,7 +57,7 @@ export default function HomeClientWrapper({ photographers }) {
               <article key={p.id} className="flex flex-col items-center w-[350px]" aria-label={`Profil de ${p.name}`}>
                 <Link 
                   href={`/photographer/${p.id}`} 
-                  className="group flex flex-col items-center focus:outline-none focus:ring-4 focus:ring-[#901C1C] rounded-lg px-2 pt-2 pb-0 mb-6 transition-all"
+                  className="group flex flex-col items-center focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#901C1C] rounded-lg px-2 pt-2 pb-0 mb-6 transition-all"
                 >
                   <div className="h-[200px] w-[200px] overflow-hidden rounded-full shadow-md mb-4 group-hover:shadow-xl">
                     <Image

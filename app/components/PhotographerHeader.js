@@ -30,7 +30,7 @@ export default function PhotographerHeader({ photographer }) {
         <div className="flex justify-center">
           <button 
             onClick={() => setIsModalOpen(true)}
-            className="bg-[#901C1C] text-white px-6 py-4 rounded-md font-bold text-[18px] hover:bg-[#DB8876] hover:text-black transition-colors focus:ring-4 focus:ring-black outline-none"
+            className="bg-[#901C1C] text-white px-6 py-4 rounded-md font-bold text-[18px] hover:bg-[#DB8876] hover:text-black transition-colors focus-visible:ring-4 focus-visible:ring-black outline-none"
             aria-label="Contactez-moi"
           >
             Contactez-moi

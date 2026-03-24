@@ -85,7 +85,7 @@ export default function ContactForm({ photographerName, onClose }) {
           <button 
             type="button"
             onClick={onClose}
-            className="text-white text-[50px] font-bold leading-none hover:text-black focus:ring-4 focus:ring-[#901C1C] outline-none rounded-md transition-all"
+            className="text-white text-[50px] font-bold leading-none hover:text-black focus-visible:ring-4 focus-visible:ring-[#901C1C] outline-none rounded-md transition-all"
             aria-label="Fermer le formulaire"
           >
             <span aria-hidden="true">&times;</span>
@@ -98,7 +98,7 @@ export default function ContactForm({ photographerName, onClose }) {
               <label htmlFor="firstname" className="text-[32px] text-[#312E2E]">Prénom</label>
               <input 
                 type="text" id="firstname" name="firstname" required 
-                className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus:ring-4 focus:ring-[#901C1C] outline-none"
+                className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus-visible:ring-4 focus-visible:ring-[#901C1C] outline-none"
               />
             </div>
 
@@ -106,7 +106,7 @@ export default function ContactForm({ photographerName, onClose }) {
               <label htmlFor="lastname" className="text-[32px] text-[#312E2E]">Nom</label>
               <input 
                 type="text" id="lastname" name="lastname" required 
-                className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus:ring-4 focus:ring-[#901C1C] outline-none"
+                className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus-visible:ring-4 focus-visible:ring-[#901C1C] outline-none"
               />
             </div>
 
@@ -114,7 +114,7 @@ export default function ContactForm({ photographerName, onClose }) {
               <label htmlFor="email" className="text-[32px] text-[#312E2E]">Email</label>
               <input 
                 type="email" id="email" name="email" required 
-                className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus:ring-4 focus:ring-[#901C1C] outline-none"
+                className="w-full h-[60px] rounded-md border-none text-[24px] px-4 bg-white focus-visible:ring-4 focus-visible:ring-[#901C1C] outline-none"
               />
             </div>
 
@@ -122,13 +122,13 @@ export default function ContactForm({ photographerName, onClose }) {
               <label htmlFor="message" className="text-[32px] text-[#312E2E]">Votre message</label>
               <textarea 
                 id="message" name="message" required 
-                className="w-full h-[150px] rounded-md border-none text-[24px] p-4 bg-white resize-none focus:ring-4 focus:ring-[#901C1C] outline-none"
+                className="w-full h-[150px] rounded-md border-none text-[24px] p-4 bg-white resize-none focus-visible:ring-4 focus-visible:ring-[#901C1C] outline-none"
               ></textarea>
             </div>
 
             <button 
               type="submit" 
-              className="mt-4 bg-[#901C1C] text-white text-[18px] font-bold py-4 px-12 rounded-md hover:bg-[#D3573C] hover:text-black focus:ring-4 focus:ring-black outline-none transition-colors w-fit"
+              className="mt-4 bg-[#901C1C] text-white text-[18px] font-bold py-4 px-12 rounded-md hover:bg-[#D3573C] hover:text-black focus-visible:ring-4 focus-visible:ring-black outline-none transition-colors w-fit"
             >
               Envoyer
             </button>

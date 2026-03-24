@@ -43,7 +43,7 @@ export default function PhotographerClientWrapper({ photographer }) {
           <Link 
             href="/" 
             aria-label="Fisheye Home page"
-            className="focus:ring-4 focus:ring-[#901C1C] outline-none rounded-lg p-1 transition-shadow inline-block"
+            className="focus-visible:ring-4 focus-visible:ring-[#901C1C] outline-none rounded-lg p-1 transition-shadow inline-block"
           >
             <Image src="/logo.png" alt="Fisheye Home page" width={200} height={50} priority />
           </Link>
